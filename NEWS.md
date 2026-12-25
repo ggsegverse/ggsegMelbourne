@@ -1,4 +1,4 @@
-# ggsegMelbourne 0.0.0.9001
+# ggsegMelbourne 0.1.0
 
 * The `melbourne_s1()` to `melbourne_s4()` and `_7t` atlases are rebuilt with
   the current ggseg.extra pipeline as S7 `ggseg_atlas` objects. The label sets

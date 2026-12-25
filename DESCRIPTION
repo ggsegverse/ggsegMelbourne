@@ -1,6 +1,6 @@
 Package: ggsegMelbourne
 Title: Melbourne Subcortex Atlas for the 'ggsegverse' Ecosystem
-Version: 0.0.0.9001
+Version: 0.1.0
 Authors@R: c(person("Athanasia Mo", "Mowinckel",
                     email = "a.m.mowinckel@psykologi.uio.no",
                     role = c("aut", "cre"),
