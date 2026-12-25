@@ -101,22 +101,22 @@ melbourne_s1()
 #> Type: subcortical
 #> Regions: 8
 #> Hemispheres: right, left
-#> Views: axial_1, axial_2, coronal_1, coronal_2
+#> Views: axial_1, coronal_1
 #> Palette: ✔
 #> Rendering: ✔ ggseg
 #> ✔ ggseg3d (meshes)
 #> ────────────────────────────────────────────────────────────────────────────────
-#>     hemi             region                    label
-#> 1  right        hippocampus        Hippocampus_Right
-#> 2  right           amygdala           Amygdala_Right
-#> 3  right thalamus posterior Thalamus_Posterior_Right
-#> 4  right  thalamus anterior  Thalamus_Anterior_Right
-#> 5  right           pallidum           Pallidum_Right
-#> 6  right          accumbens          Accumbens_Right
-#> 7  right            putamen            Putamen_Right
-#> 8  right            caudate            Caudate_Right
-#> 9   left        hippocampus         Hippocampus_Left
-#> 10  left           amygdala            Amygdala_Left
+#>     hemi             region                    label            display
+#> 1  right        hippocampus        Hippocampus_Right        Hippocampus
+#> 2  right           amygdala           Amygdala_Right           Amygdala
+#> 3  right thalamus posterior Thalamus_Posterior_Right Thalamus_Posterior
+#> 4  right  thalamus anterior  Thalamus_Anterior_Right  Thalamus_Anterior
+#> 5  right           pallidum           Pallidum_Right           Pallidum
+#> 6  right          accumbens          Accumbens_Right          Accumbens
+#> 7  right            putamen            Putamen_Right            Putamen
+#> 8  right            caudate            Caudate_Right            Caudate
+#> 9   left        hippocampus         Hippocampus_Left        Hippocampus
+#> 10  left           amygdala            Amygdala_Left           Amygdala
 #> ... with 6 more rows
 plot(melbourne_s1())
 ```

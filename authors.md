@@ -18,12 +18,12 @@ Source:
 
 Mowinckel A, Vidal-Pineiro D (2026). *ggsegMelbourne: Melbourne
 Subcortex Atlas for the 'ggsegverse' Ecosystem*. R package version
-0.0.0.9000, <https://github.com/ggsegverse/ggsegMelbourne>.
+0.1.0, <https://github.com/ggsegverse/ggsegMelbourne>.
 
     @Manual{,
       title = {ggsegMelbourne: Melbourne Subcortex Atlas for the 'ggsegverse' Ecosystem},
       author = {Athanasia Mo Mowinckel and Didac Vidal-Pineiro},
       year = {2026},
-      note = {R package version 0.0.0.9000},
+      note = {R package version 0.1.0},
       url = {https://github.com/ggsegverse/ggsegMelbourne},
     }
