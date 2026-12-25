@@ -6,7 +6,7 @@
 # ggseg.extra::prepare_subcortical_mni152(), which registers them through the
 # fixed mni152.register.dat transform, replaces the lumped aseg structures they
 # subdivide, and returns a merged volume plus colour table for the subcortical
-# pipeline. aseg_context() then demotes the surrounding brain to grey.
+# pipeline, with the surrounding brain declared as grey anatomical context.
 #
 # Four hierarchical scales (S1-S4) are published, each in a 3T (1 mm) and a 7T
 # (1.6 mm) variant. The 7T volumes are resampled onto the 1 mm grid first,
@@ -50,6 +50,20 @@ scales <- commandArgs(trailingOnly = TRUE)
 if (length(scales) == 0) {
   scales <- c("S1", "S2", "S3", "S4", "S1_7T", "S2_7T", "S3_7T", "S4_7T")
 }
+
+# Slabs kept per scale: the fewest that still draw every parcel, with one of
+# each plane. Asserted after the build, since the choice is a measurement of
+# the geometry and goes stale when that changes.
+keep_views <- list(
+  S1 = c("axial_1", "coronal_1"),
+  S2 = c("axial_2", "coronal_2"),
+  S3 = c("axial_1", "coronal_1", "coronal_2"),
+  S4 = c("axial_1", "coronal_1", "coronal_2"),
+  S1_7T = c("axial_1", "coronal_1"),
+  S2_7T = c("coronal_1", "axial_2"),
+  S3_7T = c("coronal_1", "axial_2"),
+  S4_7T = c("coronal_1", "axial_2")
+)
 
 capitalise_token <- function(x) {
   lowercase_only <- x == tolower(x)
@@ -197,7 +211,7 @@ offset_volume <- function(scale, work_dir) {
 # background the rest sits on and the only geometry present in every view.
 draw_order <- function(atlas) {
   drawn <- atlas_geom(atlas)$label
-  is_silhouette <- grepl("^cortex", drawn)
+  is_silhouette <- drawn %in% ggseg.formats::atlas_context(atlas)
   by_structure <- function(x) {
     x[order(
       toupper(sub("_(Left|Right)$", "", x)),
@@ -261,17 +275,57 @@ build_scale <- function(scale) {
   # ribbon whose detail *is* the anatomy, and smoothing it that hard closes the
   # sulci and fills the interior back in.
   atlas <- raw |>
-    aseg_context(
-      focus = paste(lut$label, collapse = "|"),
+    # `prepare_subcortical_mni152()` declares every `aseg` structure it kept as
+    # context, the cerebral white matter included, so the inside of the cortical
+    # ribbon arrives filled in and reads as a blob. Punch it out, then drop the
+    # structures this atlas does not want behind its parcels. The punch comes
+    # first: remove the white matter and there is nothing left to subtract.
+    #
+    # The posterior fossa goes too. This atlas parcels nothing there, so the
+    # cerebellum and brainstem are a grey blob under the ribbon that orients
+    # nobody; the ribbon does that job on its own.
+    ggseg.formats::atlas_region_op(
+      x = "Cerebral-Cortex$",
+      y = "Cerebral-White-Matter$",
+      action = "difference",
+      into = "cortex"
+    ) |>
+    ggseg.formats::atlas_region_remove(
+      paste(
+        "Cerebral-Cortex$",
+        "Cerebral-White-Matter",
+        "WM-hypointensities",
+        "-Ventricle",
+        "-Vent$",
+        "CSF",
+        "choroid-plexus",
+        "vessel",
+        "CC_",
+        "Cerebellum",
+        "Brain-Stem",
+        sep = "|"
+      ),
       match_on = "label"
     ) |>
     atlas_view_gather() |>
-    atlas_dilate(0.6, exclude = "^cortex") |>
-    atlas_simplify(keep = 0.2, labels = "^cortex") |>
-    atlas_simplify(keep = 0.35, exclude = "^cortex") |>
-    atlas_smooth(smoothness = 0.3, labels = "^cortex") |>
-    atlas_smooth(smoothness = 0.9, exclude = "^cortex") |>
+    atlas_dilate(0.6, exclude = ggseg.formats::context()) |>
+    atlas_simplify(keep = 0.2, labels = ggseg.formats::context()) |>
+    atlas_simplify(keep = 0.35, exclude = ggseg.formats::context()) |>
+    atlas_smooth(smoothness = 0.3, labels = ggseg.formats::context()) |>
+    atlas_smooth(smoothness = 0.9, exclude = ggseg.formats::context()) |>
+    # The fewest slabs that still draw every parcel, one of each plane.
+    # Measured per scale: S1 has 16 parcels and S4 has 54, so they do not
+    # all fit in the same two cuts.
+    atlas_view_keep(keep_views[[scale]]) |>
     draw_order()
+
+  undrawn <- ggseg.formats::atlas_undrawn(atlas)
+  if (length(undrawn)) {
+    cli::cli_abort(c(
+      "The kept slabs no longer draw every parcel of {.val {scale}}.",
+      "x" = "Undrawn: {.val {undrawn}}"
+    ))
+  }
 
   cli::cli_alert_success(
     "{length(atlas_labels(atlas))} structures in \\

@@ -1,3 +1,12 @@
+# ggsegMelbourne 0.0.0.9001
+
+* The `melbourne_s1()` to `melbourne_s4()` and `_7t` atlases are rebuilt with
+  the current ggseg.extra pipeline as S7 `ggseg_atlas` objects. The label sets
+  are unchanged; `region` now follows the label/region/display contract and
+  `display` keeps the source spelling. Requires ggseg.formats >= 0.0.4.9073.
+* Each scale is drawn in the fewest slabs that show every parcel, one axial
+  and one or two coronal, instead of four views.
+
 # ggsegMelbourne 0.0.0.9000
 
 * Added the Melbourne Subcortex Atlas (Tian et al. 2020) at all four scales,
