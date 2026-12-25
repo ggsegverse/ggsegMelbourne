@@ -23,28 +23,34 @@ for (nm in names(atlases)) {
       })
 
       it("has the published number of structures per hemisphere", {
-        core <- spec$atlas()$core
-        expect_identical(nrow(core), spec$per_hemi * 2L)
+        atlas <- spec$atlas()
+        expect_length(ggseg.formats::atlas_labels(atlas), spec$per_hemi * 2L)
         expect_identical(
-          as.integer(table(core$hemi)[c("left", "right")]),
+          as.integer(table(ggseg.formats::atlas_hemi(atlas))[c(
+            "left",
+            "right"
+          )]),
           rep(spec$per_hemi, 2L)
         )
       })
 
-      it("has 2D polygon geometry in four views", {
-        expect_true(ggseg.formats::is_atlas_polygon(spec$atlas()))
-        expect_length(ggseg.formats::atlas_views(spec$atlas()), 4)
+      it("draws every parcel with at least one axial and one coronal view", {
+        atlas <- spec$atlas()
+        expect_true(ggseg.formats::is_atlas_polygon(atlas))
+        planes <- sub("_\\d+$", "", ggseg.formats::atlas_views(atlas))
+        expect_setequal(planes, c("axial", "coronal"))
+        expect_length(ggseg.formats::atlas_undrawn(atlas), 0)
       })
 
       it("has a named palette covering every label", {
         pal <- ggseg.formats::atlas_palette(spec$atlas())
         expect_type(pal, "character")
-        expect_setequal(names(pal), spec$atlas()$core$label)
+        expect_setequal(names(pal), ggseg.formats::atlas_labels(spec$atlas()))
       })
 
       it("has 3D meshes for every label", {
         meshes <- ggseg.formats::atlas_meshes(spec$atlas())
-        expect_setequal(meshes$label, spec$atlas()$core$label)
+        expect_setequal(meshes$label, ggseg.formats::atlas_labels(spec$atlas()))
       })
 
       it("gives both hemispheres of a structure the same colour", {
@@ -63,7 +69,11 @@ for (nm in names(atlases)) {
 describe("melbourne_s1()", {
   it("names the thalamic divisions", {
     expect_setequal(
-      grep("^thalamus", melbourne_s1()$core$region, value = TRUE),
+      grep(
+        "^thalamus",
+        ggseg.formats::atlas_regions(melbourne_s1()),
+        value = TRUE
+      ),
       rep(c("thalamus anterior", "thalamus posterior"), 2)
     )
   })
@@ -89,8 +99,16 @@ describe("melbourne_s4()", {
 
 describe("the scales nest", {
   it("splits every scale I structure into finer parcels", {
-    parents <- unique(sub("_(Left|Right)$", "", melbourne_s1()$core$label))
-    children <- unique(sub("_(Left|Right)$", "", melbourne_s4()$core$label))
+    parents <- unique(sub(
+      "_(Left|Right)$",
+      "",
+      ggseg.formats::atlas_labels(melbourne_s1())
+    ))
+    children <- unique(sub(
+      "_(Left|Right)$",
+      "",
+      ggseg.formats::atlas_labels(melbourne_s4())
+    ))
     expect_gt(length(children), length(parents))
   })
 })
