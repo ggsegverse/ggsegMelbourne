@@ -1,5 +1,9 @@
 # Changelog
 
+## ggsegMelbourne 0.1.1
+
+- The package describes itself as part of the ggsegverse
+
 ## ggsegMelbourne 0.1.0
 
 - The

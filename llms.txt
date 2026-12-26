@@ -1,6 +1,6 @@
 # ggsegMelbourne
 
-The Melbourne Subcortex Atlas for the ggseg ecosystem.
+The Melbourne Subcortex Atlas for the ggsegverse.
 
 Tian and colleagues parcellated the human subcortex from resting-state
 functional connectivity gradients, at four nested scales. Scale I splits
