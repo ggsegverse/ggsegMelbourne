@@ -1,3 +1,7 @@
+# ggsegMelbourne 0.1.1
+
+- The package describes itself as part of the ggsegverse
+
 # ggsegMelbourne 0.1.0
 
 * The `melbourne_s1()` to `melbourne_s4()` and `_7t` atlases are rebuilt with
