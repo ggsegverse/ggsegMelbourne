@@ -89,6 +89,7 @@ pak::pak("ggsegverse/ggsegMelbourne")
 #| label: plot-2d
 #| fig-height: 6
 library(ggseg)
+library(ggseg.formats)
 library(ggsegMelbourne)
 
 plot(melbourne_s1())
