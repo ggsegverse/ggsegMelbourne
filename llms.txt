@@ -66,6 +66,7 @@ pak::pak("ggsegverse/ggsegMelbourne")
 ``` r
 
 library(ggseg)
+library(ggseg.formats)
 library(ggsegMelbourne)
 
 plot(melbourne_s1())
