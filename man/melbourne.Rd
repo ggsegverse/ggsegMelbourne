@@ -98,5 +98,9 @@ Topographic organization of the human subcortex unveiled with functional
 connectivity gradients. Nature Neuroscience 23:1421-1432.
 (\doi{10.1038/s41593-020-00711-6})
 }
+\seealso{
+Other ggseg_atlases:
+\code{\link{melbourne_hippocampal}}
+}
 \concept{ggseg_atlases}
 \concept{subcortical_atlases}

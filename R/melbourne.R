@@ -82,3 +82,57 @@ melbourne_s3_7t <- function() .melbourne_s3_7t
 #'   hemisphere.
 #' @export
 melbourne_s4_7t <- function() .melbourne_s4_7t
+
+
+#' Melbourne Subcortex Hippocampal Flatmap Atlases
+#'
+#' The hippocampal parcels of the Melbourne Subcortex Atlas, drawn on
+#' HippUnfold's unfolded hippocampal sheet instead of in slices through the
+#' volume. The parcels are sampled on the MNI152NLin6Asym surface, the space
+#' the published volumes are already in, so no registration stands between
+#' the source and the sheet.
+#'
+#' Melbourne divides the hippocampus along its long axis, so on the unfolded
+#' sheet the parcels read as bands running from head to tail. Each keeps the
+#' colour it has in the subcortical atlas of the same scale. Sheet the source
+#' does not label is drawn as backdrop rather than filled in.
+#'
+#' Scale I leaves the hippocampus undivided, and the 7 Tesla volumes are
+#' published on a 1.6 mm grid that leaves roughly a fifth of the sheet
+#' unsampled, so neither is given a sheet.
+#'
+#' @family ggseg_atlases
+#' @family hippocampal_atlases
+#' @name melbourne_hippocampal
+#'
+#' @references Tian Y, Margulies DS, Breakspear M, Zalesky A (2020).
+#'   Topographic organization of the human subcortex unveiled with functional
+#'   connectivity gradients. Nature Neuroscience 23:1421-1432.
+#'   (\doi{10.1038/s41593-020-00711-6})
+#' @references DeKraker J, et al. (2022). Automated hippocampal unfolding for
+#'   morphometry and subfield segmentation with HippUnfold. *eLife*, 11:e77945.
+#'   \doi{10.7554/eLife.77945}
+#'
+#' @return A [ggseg.formats::ggseg_atlas] object (hippocampal).
+#' @examples
+#' melbourne_s3_hippocampal()
+#' plot(melbourne_s3_hippocampal())
+NULL
+
+#' @describeIn melbourne_hippocampal Scale II, an anterior and a posterior
+#'   division per hemisphere.
+#' @export
+# nolint next: object_usage_linter.
+melbourne_s2_hippocampal <- function() .melbourne_s2_hippocampal
+
+#' @describeIn melbourne_hippocampal Scale III, four parcels per hemisphere:
+#'   a medial and a lateral head, body and tail.
+#' @export
+# nolint next: object_usage_linter.
+melbourne_s3_hippocampal <- function() .melbourne_s3_hippocampal
+
+#' @describeIn melbourne_hippocampal Scale IV, five parcels per hemisphere;
+#'   the medial head splits in two.
+#' @export
+# nolint next: object_usage_linter.
+melbourne_s4_hippocampal <- function() .melbourne_s4_hippocampal

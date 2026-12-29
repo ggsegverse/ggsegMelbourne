@@ -112,3 +112,63 @@ describe("the scales nest", {
     expect_gt(length(children), length(parents))
   })
 })
+
+describe("the hippocampal flatmaps", {
+  flatmaps <- list(
+    s2 = melbourne_s2_hippocampal,
+    s3 = melbourne_s3_hippocampal,
+    s4 = melbourne_s4_hippocampal
+  )
+
+  it("are hippocampal ggseg atlases", {
+    for (atlas in flatmaps) {
+      expect_s3_class(atlas(), "ggseg_atlas")
+      expect_true(ggseg.formats::is_hippocampal_atlas(atlas()))
+    }
+  })
+
+  it("carry every hippocampal parcel of their scale, on both sheets", {
+    for (scale in names(flatmaps)) {
+      volume <- get(paste0("melbourne_", scale))()
+      expected <- grep(
+        "^hippocampus",
+        unique(ggseg.formats::atlas_regions(volume)),
+        value = TRUE
+      )
+      sheet <- ggseg.formats::atlas_core(flatmaps[[scale]]())
+      expect_setequal(unique(sheet$region), expected)
+      expect_setequal(sheet$hemi, c("left", "right"))
+    }
+  })
+
+  it("keep the colour the parcel has in the volume", {
+    for (scale in names(flatmaps)) {
+      sheet <- flatmaps[[scale]]()
+      volume <- get(paste0("melbourne_", scale))()
+      by_region <- function(atlas) {
+        core <- ggseg.formats::atlas_core(atlas)
+        palette <- ggseg.formats::atlas_palette(atlas)
+        stats::setNames(
+          unname(palette[core$label]),
+          paste(core$region, core$hemi)
+        )
+      }
+      on_sheet <- by_region(sheet)
+      in_volume <- by_region(volume)
+      expect_false(anyNA(on_sheet))
+      expect_identical(on_sheet, in_volume[names(on_sheet)])
+    }
+  })
+
+  it("renders with ggseg", {
+    skip_if_not_installed("ggseg")
+    expect_doppelganger(
+      "melbourne_s3_hippocampal-2d",
+      ggseg::brain_test_plot(melbourne_s3_hippocampal())
+    )
+    expect_doppelganger(
+      "melbourne_s4_hippocampal-2d",
+      ggseg::brain_test_plot(melbourne_s4_hippocampal())
+    )
+  })
+})
