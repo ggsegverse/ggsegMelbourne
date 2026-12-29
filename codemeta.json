@@ -4,6 +4,7 @@
   "identifier": "ggsegMelbourne",
   "description": "Melbourne Subcortex Atlas (Tian et al. 2020) for the 'ggseg' ecosystem. Provides the four hierarchical parcellation scales as 'ggseg_atlas' objects with 2D polygon geometry and 3D mesh data for use with 'ggseg' and 'ggseg3d'.",
   "name": "ggsegMelbourne: Melbourne Subcortex Atlas for the 'ggsegverse' Ecosystem",
+  "relatedLink": "https://ggsegverse.github.io/ggsegMelbourne/",
   "codeRepository": "https://github.com/ggsegverse/ggsegMelbourne",
   "issueTracker": "https://github.com/ggsegverse/ggsegMelbourne/issues",
   "license": "https://spdx.org/licenses/MIT",
@@ -156,7 +157,7 @@
     },
     "SystemRequirements": null
   },
-  "fileSize": "2924.18KB",
+  "fileSize": "2601.139KB",
   "releaseNotes": "https://github.com/ggsegverse/ggsegMelbourne/blob/main/NEWS.md",
   "readme": "https://github.com/ggsegverse/ggsegMelbourne/blob/main/README.md",
   "contIntegration": "https://github.com/ggsegverse/ggsegMelbourne/actions/workflows/R-CMD-check.yaml",
