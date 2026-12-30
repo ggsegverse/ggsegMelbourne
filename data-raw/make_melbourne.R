@@ -240,7 +240,7 @@ build_scale <- function(scale) {
 
   merged <- prepare_subcortical_mni152(
     input_volume = volume,
-    labels = lut$idx,
+    idx = lut$idx,
     lut = lut,
     output_file = file.path(
       work_dir,
@@ -248,7 +248,7 @@ build_scale <- function(scale) {
     )
   )
 
-  slabs <- subcortical_slabs(
+  slabs <- subcortical_views(
     merged$volume,
     labels = lut$idx,
     coronal = 2,
@@ -260,7 +260,7 @@ build_scale <- function(scale) {
     input_volume = merged,
     atlas_name = paste0("melbourne_", tolower(scale)),
     output_dir = work_dir,
-    slabs = slabs,
+    views = slabs,
     skip_existing = FALSE,
     cleanup = FALSE
   )
@@ -309,9 +309,9 @@ build_scale <- function(scale) {
     ) |>
     atlas_view_gather() |>
     atlas_dilate(0.6, exclude = ggseg.formats::context()) |>
-    atlas_simplify(keep = 0.2, labels = ggseg.formats::context()) |>
+    atlas_simplify(keep = 0.2, pattern = ggseg.formats::context()) |>
     atlas_simplify(keep = 0.35, exclude = ggseg.formats::context()) |>
-    atlas_smooth(smoothness = 0.3, labels = ggseg.formats::context()) |>
+    atlas_smooth(smoothness = 0.3, pattern = ggseg.formats::context()) |>
     atlas_smooth(smoothness = 0.9, exclude = ggseg.formats::context()) |>
     # The fewest slabs that still draw every parcel, one of each plane.
     # Measured per scale: S1 has 16 parcels and S4 has 54, so they do not
