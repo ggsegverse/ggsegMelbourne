@@ -92,6 +92,11 @@ connectivity gradients. Nature Neuroscience 23:1421-1432.
 ([doi:10.1038/s41593-020-00711-6](https://doi.org/10.1038/s41593-020-00711-6)
 )
 
+## See also
+
+Other ggseg_atlases:
+[`melbourne_hippocampal`](https://ggsegverse.github.io/ggsegMelbourne/reference/melbourne_hippocampal.md)
+
 ## Examples
 
 ``` r

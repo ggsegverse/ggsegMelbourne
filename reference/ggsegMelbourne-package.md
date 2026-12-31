@@ -9,6 +9,8 @@ and 'ggseg3d'.
 
 Useful links:
 
+- <https://ggsegverse.github.io/ggsegMelbourne/>
+
 - <https://github.com/ggsegverse/ggsegMelbourne>
 
 - Report bugs at <https://github.com/ggsegverse/ggsegMelbourne/issues>

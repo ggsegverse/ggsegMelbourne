@@ -1,5 +1,17 @@
 # Changelog
 
+## ggsegMelbourne 0.2.0
+
+- New
+  [`melbourne_s2_hippocampal()`](https://ggsegverse.github.io/ggsegMelbourne/reference/melbourne_hippocampal.md),
+  [`melbourne_s3_hippocampal()`](https://ggsegverse.github.io/ggsegMelbourne/reference/melbourne_hippocampal.md)
+  and
+  [`melbourne_s4_hippocampal()`](https://ggsegverse.github.io/ggsegMelbourne/reference/melbourne_hippocampal.md),
+  the hippocampal parcels of each scale drawn on HippUnfold’s unfolded
+  sheet. Sampled on the MNI152NLin6Asym surface, the space the published
+  volumes are already in, so no registration is involved. Requires
+  ggseg.formats \>= 0.0.4.9076
+
 ## ggsegMelbourne 0.1.1
 
 - The package describes itself as part of the ggsegverse
