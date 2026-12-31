@@ -11,6 +11,7 @@ Melbourne Subcortex Atlas (Tian et al. 2020) for the 'ggseg' ecosystem. Provides
 \seealso{
 Useful links:
 \itemize{
+  \item \url{https://ggsegverse.github.io/ggsegMelbourne/}
   \item \url{https://github.com/ggsegverse/ggsegMelbourne}
   \item Report bugs at \url{https://github.com/ggsegverse/ggsegMelbourne/issues}
 }
